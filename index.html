@@ -54,6 +54,115 @@ body{margin:0;background:#f3efe7}
 </style>
 </head>
 <body>
+<!-- ============ INTRO · E SE VOCÊ ENTRASSE NO EIXO ============ -->
+<style>
+.ex-intro{position:relative;min-height:100vh;min-height:100svh;background:#0f1a17;color:#f3efe7;overflow:hidden;display:flex;flex-direction:column;font-family:'Geist',system-ui,sans-serif}
+.ex-intro canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ex-intro::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,26,23,.92) 0%,rgba(15,26,23,.55) 38%,rgba(15,26,23,0) 62%)}
+.ex-top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1280px;width:100%;margin:0 auto;padding:20px 24px;box-sizing:border-box}
+.ex-logo{display:inline-flex;align-items:center;gap:2px;color:#f3efe7;text-decoration:none;font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:28px;line-height:1;letter-spacing:-.045em}
+.ex-top a.ex-mini{color:#f3efe7;text-decoration:none;font-size:15px;font-weight:500;min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border:1px solid rgba(243,239,231,.28);border-radius:12px}
+.ex-body{position:relative;z-index:2;flex:1 1 auto;display:flex;align-items:center;max-width:1280px;width:100%;margin:0 auto;padding:24px 24px 96px;box-sizing:border-box}
+.ex-copy{max-width:660px;display:flex;flex-direction:column;gap:22px}
+.ex-kicker{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.08em;color:#e9a676}
+.ex-h1{margin:0;font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:clamp(44px,6.2vw,92px);line-height:1.02;letter-spacing:-.04em}
+.ex-h1 span{color:#e9a676}
+.ex-sub{margin:0;font-family:'Sora',system-ui,sans-serif;font-weight:500;font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.025em;color:#f3efe7}
+.ex-p{margin:0;font-size:18px;line-height:28px;color:#a9b3ad;max-width:520px}
+.ex-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.ex-ctas a{display:inline-flex;align-items:center;min-height:54px;padding:0 26px;border-radius:12px;text-decoration:none;font-weight:500;font-size:17px}
+.ex-cta1{background:#f3efe7;color:#142420}
+.ex-cta2{color:#f3efe7;border:1px solid rgba(243,239,231,.28)}
+.ex-cta1:hover{background:#ffffff}.ex-cta2:hover{border-color:#f3efe7}
+.ex-scroll{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:#a9b3ad;text-decoration:none;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em}
+.ex-scroll i{display:block;width:1px;height:34px;background:linear-gradient(#a9b3ad,transparent);animation:exdrop 2.2s ease-in-out infinite}
+@keyframes exdrop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:760px){
+ .ex-intro::after{background:linear-gradient(180deg,rgba(15,26,23,0) 30%,rgba(15,26,23,.85) 58%,rgba(15,26,23,.96) 100%)}
+ .ex-body{align-items:flex-end;padding:0 20px 88px}
+ .ex-top{padding:16px 20px}.ex-top a.ex-mini{display:none}
+ .ex-copy{gap:14px}.ex-kicker{display:none}.ex-p{font-size:16px;line-height:25px}
+ .ex-ctas a{flex:1 1 auto;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.ex-scroll i{animation:none}}
+</style>
+<section class="ex-intro" id="intro" aria-label="Eixo">
+<canvas id="ex-canvas" aria-hidden="true"></canvas>
+<div class="ex-top">
+<a class="ex-logo" href="#intro" aria-label="Eixo, início"><svg viewBox="0 0 100 100" width="1.25em" height="1.25em" aria-hidden="true"><circle cx="50" cy="50" r="28" fill="none" stroke="currentColor" stroke-width="10"/><line x1="34" y1="85" x2="66" y2="15" stroke="currentColor" stroke-width="10" stroke-linecap="round"/><circle cx="66" cy="15" r="10.5" fill="#e9a676"/></svg>Eixo</a>
+<a class="ex-mini" href="#planos">Começar meu ciclo</a>
+</div>
+<div class="ex-body">
+<div class="ex-copy">
+<span class="ex-kicker">SAÚDE MASCULINA COM MÉTODO</span>
+<h1 class="ex-h1">E se você conseguisse, finalmente, entrar <span>no Eixo?</span></h1>
+<p class="ex-sub">Muitos homens conseguiram!</p>
+<p class="ex-p">Sono, energia, hormônios, corpo e cabeça no mesmo plano. Um ciclo de 90 dias com médico, health coach e um app que anda com você todo dia.</p>
+<div class="ex-ctas"><a class="ex-cta1" href="#planos">Começar meu ciclo</a><a class="ex-cta2" href="#topo">Ver como funciona</a></div>
+</div>
+</div>
+<a class="ex-scroll" href="#topo" aria-label="Rolar para o conteúdo">ROLE<i></i></a>
+</section>
+<script>
+(function(){
+var cv=document.getElementById('ex-canvas'); if(!cv) return;
+var ctx=cv.getContext('2d'), W=0,H=0,D=1, S=0,cx=0,cy=0, raf=0, t0=performance.now(), visible=true;
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var NAMES=['SONO','ENERGIA','HORMONAL','CORPO','MENTE','ALIMENTAÇÃO','HÁBITOS','CONEXÕES'];
+var FA=Math.atan2(-74,34), FL=Math.sqrt(34*34+74*74)/100; // eixo final (ângulo, comprimento em S)
+var lines=NAMES.map(function(n,i){var r=Math.random;return{n:n,rx:r(),ry:r(),a:r()*Math.PI,l:.35+r()*.45,ph:r()*6.28,sp:.4+r()*.6,d:i*.22};});
+function size(){var r=cv.getBoundingClientRect();D=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);
+ if(W<760){S=Math.min(W*.5,H*.22);cx=W/2;cy=H*.19;}else{S=Math.min(H*.6,W*.36);cx=W*.71;cy=H*.52;}}
+function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
+function back(x){x=Math.max(0,Math.min(1,x));var c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
+function mix(a,b,k){return a+(b-a)*k;}
+var LOOP=14, lastT=0;
+function frame(now){
+ var t=reduce?9:((now-t0)/1000)%LOOP;
+ ctx.setTransform(D,0,0,D,0,0);ctx.clearRect(0,0,W,H);
+ var fade=reduce?1:Math.min(1,t/.9)*(t>12.6?Math.max(0,1-(t-12.6)/1.2):1);
+ var cvg=reduce?1:ease((t-2.4)/4.6); // convergência geral
+ // brilho de fundo
+ var g=ctx.createRadialGradient(cx,cy,0,cx,cy,S*1.4);g.addColorStop(0,'rgba(31,77,67,'+(0.18+0.32*cvg)*fade+')');g.addColorStop(1,'rgba(31,77,67,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ // anéis de radar (oito eixos), bem discretos
+ ctx.strokeStyle='rgba(169,179,173,'+0.07*fade+')';ctx.lineWidth=1;
+ for(var k=1;k<=3;k++){ctx.beginPath();for(var j=0;j<=8;j++){var an=-Math.PI/2+j*Math.PI/4,rr=S*.42*k;var x=cx+Math.cos(an)*rr,y=cy+Math.sin(an)*rr;j?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
+ var lw=S*.07;
+ lines.forEach(function(L,i){
+  var p=reduce?1:ease((t-2.4-L.d)/(4.2-L.d*.5));
+  var wob=(1-p);
+  var mob=W<760, bx=mob?mix(-1.05,1.05,L.rx):mix(-.5,1.05,L.rx), by=mob?mix(-.42,.42,L.ry):mix(-.8,.8,L.ry);
+  var ox=bx*S+Math.sin(t*L.sp+L.ph)*S*.05*wob, oy=by*S+Math.cos(t*L.sp*.8+L.ph)*S*.05*wob;
+  var x=mix(cx+ox,cx,p), y=mix(cy+oy,cy,p);
+  var a=mix(L.a+Math.sin(t*.5*L.sp+L.ph)*.35*wob,FA,p), len=mix(L.l,FL,p)*S;
+  var dx=Math.cos(a)*len/2, dy=Math.sin(a)*len/2;
+  var al=(0.32+0.68*p)*fade;
+  ctx.strokeStyle='rgba(243,239,231,'+al+')';ctx.lineWidth=mix(lw*.45,lw,p);ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(x-dx,y-dy);ctx.lineTo(x+dx,y+dy);ctx.stroke();
+  var la=(1-p*1.6)*0.75*fade; if(la>0.02){ctx.fillStyle='rgba(169,179,173,'+la+')';ctx.font='500 '+Math.max(10,Math.round(S*.034))+'px "Geist Mono", ui-monospace, monospace';ctx.textAlign='center';ctx.fillText(L.n,x+Math.cos(a+Math.PI/2)*lw*2.6,y+Math.sin(a+Math.PI/2)*lw*2.6);}
+ });
+ // círculo se fecha em volta do eixo
+ var cp=reduce?1:ease((t-5.4)/2.2);
+ if(cp>0){ctx.strokeStyle='rgba(243,239,231,'+fade+')';ctx.lineWidth=lw;ctx.lineCap='round';ctx.beginPath();ctx.arc(cx,cy,S*.29,-Math.PI/2,-Math.PI/2+cp*Math.PI*2);ctx.stroke();}
+ // ponto cobre na ponta
+ var dp=reduce?1:back((t-7.2)/0.9);
+ if(dp>0){var tx=cx+Math.cos(FA)*FL*S/2, ty=cy+Math.sin(FA)*FL*S/2, pr=S*.075*dp;
+  var br=reduce?0:0.5+0.5*Math.sin((t-8)*2.2);
+  var gg=ctx.createRadialGradient(tx,ty,0,tx,ty,pr*(5+br*1.5));gg.addColorStop(0,'rgba(233,166,118,'+0.45*fade+')');gg.addColorStop(1,'rgba(233,166,118,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(tx,ty,pr*(5+br*1.5),0,7);ctx.fill();
+  ctx.fillStyle='rgba(233,166,118,'+fade+')';ctx.beginPath();ctx.arc(tx,ty,pr,0,7);ctx.fill();}
+ if(t<lastT&&!reduce)lines.forEach(function(L){var r=Math.random;L.rx=r();L.ry=r();L.a=r()*Math.PI;L.l=.35+r()*.45;});
+ lastT=t;
+ if(!reduce&&visible)raf=requestAnimationFrame(frame);
+}
+function start(){cancelAnimationFrame(raf);raf=requestAnimationFrame(frame);}
+size();window.addEventListener('resize',function(){size();if(reduce)frame(performance.now());});
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting&&!document.hidden;if(visible)start();}).observe(cv);
+document.addEventListener('visibilitychange',function(){visible=!document.hidden;if(visible)start();});
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(start);
+})();
+</script>
+<!-- ============ FIM DO INTRO ============ -->
+
 <div id="eixo-root"></div>
 <template id="dc-tpl-SiteEixo">
 <div id="topo" style="background: #f3efe7; color: #142420; font-family: 'Geist', system-ui, sans-serif; font-size: 16px; line-height: 26px;">
