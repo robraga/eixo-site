@@ -52,6 +52,42 @@ body{margin:0;background:#f3efe7}
 .pm :focus-visible{outline:2px solid #b4622d;outline-offset:2px}
 
 </style>
+<style>
+/* ===== ÓRBITA ===== */
+.orb{position:relative;background:#0b1412;color:#f3efe7;font-family:'Geist',system-ui,sans-serif}
+.orb-stage{position:relative;height:640vh}
+.orb-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.orb-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.orb-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,20,18,.94) 0%,rgba(11,20,18,.6) 34%,rgba(11,20,18,0) 58%)}
+.orb-chapters{position:absolute;inset:0;max-width:1280px;margin:0 auto;pointer-events:none}
+.orb-ch{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:18px;padding:0 24px;box-sizing:border-box;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.orb-ch.on{opacity:1;transform:none}
+.orb-ch>*{max-width:560px}
+.orb-k{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.08em;color:#e9a676}
+.orb-h{margin:0;font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:clamp(36px,5vw,72px);line-height:1.04;letter-spacing:-.04em}
+.orb-p{margin:0;font-size:19px;line-height:30px;color:#bfc8c3}
+.orb-dots{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:8px}
+.orb-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(243,239,231,.25);transition:background .3s,width .3s}
+.orb-dots i.on{background:#e9a676;width:20px;border-radius:3px}
+.orb-after{position:relative;background:#0b1412}
+.orb-wrap{max-width:1200px;margin:0 auto;padding:40px 24px 140px;display:flex;flex-direction:column;gap:44px}
+.orb-head{display:flex;flex-direction:column;gap:16px}
+.orb-h2{margin:0;font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:clamp(34px,4.6vw,64px);line-height:1.04;letter-spacing:-.04em}
+.orb-h2 span{color:#e9a676}
+.orb-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:14px}
+.orb-card{display:flex;flex-direction:column;gap:10px;padding:26px;border-radius:14px;background:rgba(243,239,231,.04);border:1px solid rgba(243,239,231,.12)}
+.orb-n{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;color:#e9a676}
+.orb-t{font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.035em}
+.orb-d{color:#bfc8c3;line-height:26px}
+.orb-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;border-top:1px solid rgba(243,239,231,.12);font-size:18px;color:#f3efe7}
+.orb-foot a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;background:#f3efe7;color:#142420;text-decoration:none;font-weight:500}
+@media (max-width:760px){
+ .orb-shade{background:linear-gradient(180deg,rgba(11,20,18,0) 40%,rgba(11,20,18,.88) 64%,rgba(11,20,18,.97) 100%)}
+ .orb-ch{justify-content:flex-end;padding:0 20px 92px;gap:12px}
+ .orb-p{font-size:16px;line-height:25px}
+}
+@media (prefers-reduced-motion:reduce){.orb-ch{transition:none;transform:none}}
+</style>
 </head>
 <body>
 <!-- ============ INTRO · E SE VOCÊ ENTRASSE NO EIXO ============ -->
@@ -367,6 +403,42 @@ document.addEventListener('visibilitychange',function(){visible=!document.hidden
 </div></div>
 </div>
 </section>
+
+<!-- ================= ÓRBITA ================= -->
+<div data-dc-host="orbita">
+<section id="orbita" class="orb" aria-label="Eixo e órbita">
+<div class="orb-stage">
+<div class="orb-pin">
+<canvas id="orb-canvas" aria-hidden="true"></canvas>
+<div class="orb-shade"></div>
+<div class="orb-chapters">
+<article class="orb-ch"><span class="orb-k">01 · ANTES DO SOL</span><h2 class="orb-h">No começo, era só poeira.</h2><p class="orb-p">Há 4,6 bilhões de anos, o que viria a ser o Sistema Solar era uma nuvem fria de gás e poeira. Espalhada, sem centro, sem forma.</p></article>
+<article class="orb-ch"><span class="orb-k">02 · O GIRO</span><h2 class="orb-h">Até que tudo começou a girar.</h2><p class="orb-p">Quando a nuvem se contraiu, passou a girar. E quanto mais se fechava, mais rápido girava. O giro achatou a poeira num disco e definiu, pela primeira vez, um centro.</p></article>
+<article class="orb-ch"><span class="orb-k">03 · O CENTRO</span><h2 class="orb-h">O centro virou o Sol.</h2><p class="orb-p">Quase toda a matéria, 99,8% dela, caiu para o meio. A pressão foi tanta que acendeu uma estrela. Primeiro veio o centro. Depois, a luz.</p></article>
+<article class="orb-ch"><span class="orb-k">04 · A ÓRBITA</span><h2 class="orb-h">A mesma força formou os planetas.</h2><p class="orb-p">O resto continuou girando em volta. Grão por grão, volta após volta, a poeira se juntou até virar mundo. Até hoje os planetas giram no mesmo sentido e quase no mesmo plano: a assinatura daquele primeiro giro.</p></article>
+<article class="orb-ch"><span class="orb-k">05 · O EIXO</span><h2 class="orb-h">E a vida apareceu onde havia eixo.</h2><p class="orb-p">A Terra gira em torno de um eixo inclinado 23,4°. É ele que dá o dia e a noite, as estações, o ritmo do ano. Um eixo estável e uma órbita constante deram à vida tempo para acontecer. É por isso que o símbolo da Eixo é um círculo atravessado por um eixo inclinado.</p></article>
+<article class="orb-ch"><span class="orb-k">06 · VOCÊ</span><h2 class="orb-h">Com você é igual.</h2><p class="orb-p">Sem eixo, a vida de um homem vira poeira: sono que sobra, treino que começa e para, exame que ninguém olha, bronca que não vira mudança. Força de vontade é um empurrão. Não organiza nada. O que organiza é um centro e um giro.</p></article>
+</div>
+<div class="orb-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+</div>
+<div class="orb-after">
+<div class="orb-wrap">
+<div class="orb-head">
+<span class="orb-k">EIXO E ÓRBITA, NA PRÁTICA</span>
+<h2 class="orb-h2">Entre no eixo. <span>O resto entra em órbita.</span></h2>
+</div>
+<div class="orb-cards">
+<div class="orb-card"><span class="orb-n">01</span><span class="orb-t">Poeira</span><span class="orb-d">Onde quase todo homem está: muita coisa girando solta e nada com centro. Não é falta de caráter, é falta de eixo.</span></div>
+<div class="orb-card"><span class="orb-n">02</span><span class="orb-t">Eixo</span><span class="orb-d">O seu centro. Três prioridades por ciclo, escolhidas com o médico a partir dos seus dados. Não trinta.</span></div>
+<div class="orb-card"><span class="orb-n">03</span><span class="orb-t">Órbita</span><span class="orb-d">O seu ritmo. Check-in todo dia, coach toda semana, médico todo mês, exames a cada 90 dias. A mesma volta, repetida.</span></div>
+<div class="orb-card"><span class="orb-n">04</span><span class="orb-t">Forma</span><span class="orb-d">O que aparece: sono, energia, corpo, exames. Não por explosão, por acúmulo. Volta após volta.</span></div>
+</div>
+<div class="orb-foot"><span>Na Eixo, cada ciclo de 90 dias é uma órbita completa.</span><a href="#metodo">Ver o método</a></div>
+</div>
+</div>
+</section>
+</div>
 
 <!-- ================= O MÉTODO ================= -->
 <section id="metodo" style="background: #1f4d43; color: #f3efe7;">
@@ -2191,6 +2263,85 @@ return vals;
 return Component;
 })());
 DC.mount("SiteEixo", document.getElementById('eixo-root'));
+</script>
+<script>
+/* ===== ÓRBITA: poeira → giro → Sol → planetas → eixo ===== */
+(function(){
+function init(){
+ var sec=document.getElementById('orbita'), cv=document.getElementById('orb-canvas');
+ if(!sec||!cv){return setTimeout(init,200);}
+ if(cv.__orb) return; cv.__orb=1;
+ var stage=sec.querySelector('.orb-stage'), chs=sec.querySelectorAll('.orb-ch'), dots=sec.querySelectorAll('.orb-dots i');
+ var ctx=cv.getContext('2d'), W=0,H=0,D=1,cx=0,cy=0,R=0,S=0,mob=false, raf=0, vis=false, last=performance.now(), clock=0, P=0, Ps=0;
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var N=1500, RINGS=[.30,.44,.58,.74,.9], PL=RINGS.map(function(r,i){return{r:r,a:Math.random()*6.283,s:[.045,.06,.07,.055,.08][i]};});
+ var pts=[]; for(var i=0;i<N;i++){var u=Math.random(),r0=.08+Math.sqrt(u)*.92;var ring=Math.floor(Math.random()*5);
+  pts.push({r0:r0,a0:Math.random()*6.283,z0:(Math.random()*2-1)*Math.sqrt(1-r0*r0*.6),s:.5+Math.random()*1.3,b:.35+Math.random()*.65,ring:ring,joins:Math.random()<.62,off:(Math.random()-.5)*.5,dr:(Math.random()-.5)*.06,inner:r0<.2});}
+ function sm(x,a,b){x=(x-a)/(b-a);x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
+ function mix(a,b,k){return a+(b-a)*k;}
+ var FA=Math.atan2(-74,34), FL=Math.sqrt(34*34+74*74)/100;
+ function size(){var r=cv.getBoundingClientRect();D=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);mob=W<760;
+  if(mob){cx=W/2;cy=H*.3;R=Math.min(W*.5,H*.32);S=Math.min(W*.52,H*.27);}else{cx=W*.66;cy=H*.5;R=Math.min(W*.33,H*.62);S=Math.min(H*.5,W*.3);}}
+ function progress(){var r=stage.getBoundingClientRect(),vh=window.innerHeight;var p=(-r.top)/(r.height-vh);return p<0?0:p>1?1:p;}
+ var curCh=-1;
+ function chapters(p){var n=chs.length,i=Math.min(n-1,Math.floor(p*n*0.999));if(i!==curCh){curCh=i;for(var k=0;k<n;k++){chs[k].classList.toggle('on',k===i);if(dots[k])dots[k].classList.toggle('on',k===i);}}}
+ function frame(now){
+  var dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
+  P=progress(); Ps+= (P-Ps)*Math.min(1,dt*6); var p=reduce?P:Ps; chapters(P);
+  var spin=sm(p,.10,.30), flat=sm(p,.12,.33), sun=sm(p,.30,.46), clump=sm(p,.48,.64), earth=sm(p,.66,.80), fin=sm(p,.84,.94);
+  ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#0b1412';ctx.fillRect(0,0,W,H);
+  var dim=1-earth*.72;
+  // sol
+  if(sun>0){var sr=R*mix(.02,.11,sun)*(1-earth*.5),sa=sun*dim;
+   var g=ctx.createRadialGradient(cx,cy,0,cx,cy,sr*7);g.addColorStop(0,'rgba(255,214,170,'+.55*sa+')');g.addColorStop(.25,'rgba(233,166,118,'+.28*sa+')');g.addColorStop(1,'rgba(233,166,118,0)');ctx.fillStyle=g;ctx.fillRect(cx-sr*7,cy-sr*7,sr*14,sr*14);
+   ctx.fillStyle='rgba(255,236,214,'+sa+')';ctx.beginPath();ctx.arc(cx,cy,sr,0,7);ctx.fill();}
+  // órbitas (linhas)
+  if(clump>0){ctx.lineWidth=1;for(var k=0;k<5;k++){ctx.strokeStyle='rgba(243,239,231,'+.13*clump*dim+')';ctx.beginPath();ctx.ellipse(cx,cy,RINGS[k]*R,RINGS[k]*R*.32,0,0,7);ctx.stroke();}}
+  var w=mix(.015,.32,spin);
+  for(var q=0;q<5;q++){PL[q].a+=dt*w*Math.pow(.5/PL[q].r,1.5)*(reduce?0:1);}
+  for(var i=0;i<N;i++){var t=pts[i];
+   var cont=mix(1,.86,spin);
+   var r=t.r0*cont, a=t.a0+clock*w*Math.pow(.5/Math.max(.15,t.r0),1.5)*(reduce?0:1);
+   if(t.inner){r*=1-sun*.97;}
+   var pr=PL[t.ring];
+   if(t.joins&&clump>0){r=mix(r,pr.r+t.dr*.3,clump);a=mix(a,pr.a+t.off*.12*(1-clump*.7),clump);}
+   else if(clump>0){r=mix(r,pr.r+t.dr*1.4,clump*.6);}
+   var z=t.z0*(1-flat)*.8;
+   var x=cx+Math.cos(a)*r*R, y=cy+(Math.sin(a)*r*mix(.62,.32,flat)+z*.62)*R;
+   var al=t.b*mix(.5,.85,spin)*dim*(t.inner?1-sun*.9:1)*(t.joins?1-clump*.55:1);
+   if(al<.02)continue;
+   ctx.fillStyle='rgba(232,226,214,'+al+')';var ss=t.s*(mob?.8:1.45);ctx.fillRect(x-ss/2,y-ss/2,ss,ss);}
+  // planetas
+  if(clump>0){for(var k=0;k<5;k++){var pp=PL[k],px=cx+Math.cos(pp.a)*pp.r*R,py=cy+Math.sin(pp.a)*pp.r*R*.32,rad=pp.s*R*.3*sm(clump,.2,1);
+   if(k===2&&earth>0)continue;
+   ctx.fillStyle='rgba(243,239,231,'+clump*dim+')';ctx.beginPath();ctx.arc(px,py,rad,0,7);ctx.fill();}}
+  // Terra → símbolo
+  if(earth>0){var e=PL[2],ex0=cx+Math.cos(e.a)*e.r*R,ey0=cy+Math.sin(e.a)*e.r*R*.32;
+   var k1=sm(earth,0,.7),ex=mix(ex0,cx,k1),ey=mix(ey0,cy,k1),er=mix(e.s*R*.3,S*.29,k1),lw=S*.07*sm(earth,.2,.8);
+   var gg=ctx.createRadialGradient(ex,ey,0,ex,ey,er*2.2);gg.addColorStop(0,'rgba(31,77,67,'+.55*earth+')');gg.addColorStop(1,'rgba(31,77,67,0)');ctx.fillStyle=gg;ctx.beginPath();ctx.arc(ex,ey,er*2.2,0,7);ctx.fill();
+   ctx.fillStyle='rgba(243,239,231,'+(1-sm(earth,.3,.7))+')';ctx.beginPath();ctx.arc(ex,ey,er,0,7);ctx.fill();
+   if(lw>0){ctx.strokeStyle='rgba(243,239,231,'+sm(earth,.2,.7)+')';ctx.lineWidth=lw;ctx.beginPath();ctx.arc(ex,ey,er,0,7);ctx.stroke();}
+   var ax=sm(earth,.55,1);
+   if(ax>0){var L=FL*S*.5;
+    // referência vertical + ângulo
+    var ra=(1-fin)*ax;ctx.setLineDash([4,6]);ctx.lineWidth=1.2;ctx.strokeStyle='rgba(169,179,173,'+.6*ra+')';ctx.beginPath();ctx.moveTo(ex,ey+L*1.15);ctx.lineTo(ex,ey-L*1.15);ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle='rgba(233,166,118,'+.8*ra+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(ex,ey,L*.95,-Math.PI/2,FA);ctx.stroke();
+    if(ra>.05){ctx.fillStyle='rgba(233,166,118,'+ra+')';ctx.font='500 '+Math.max(12,Math.round(S*.05))+'px "Geist Mono", ui-monospace, monospace';ctx.textAlign='right';ctx.fillText('23,4°',ex-10,ey-L*1.02);}
+    var l2=L*ax;ctx.strokeStyle='rgba(243,239,231,1)';ctx.lineWidth=S*.07;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ex-Math.cos(FA)*l2,ey-Math.sin(FA)*l2);ctx.lineTo(ex+Math.cos(FA)*l2,ey+Math.sin(FA)*l2);ctx.stroke();
+    var dp=sm(earth,.8,1);if(dp>0){var tx=ex+Math.cos(FA)*L,ty=ey+Math.sin(FA)*L,rr=S*.075*dp;
+     var gl=ctx.createRadialGradient(tx,ty,0,tx,ty,rr*5);gl.addColorStop(0,'rgba(233,166,118,.45)');gl.addColorStop(1,'rgba(233,166,118,0)');ctx.fillStyle=gl;ctx.beginPath();ctx.arc(tx,ty,rr*5,0,7);ctx.fill();
+     ctx.fillStyle='#e9a676';ctx.beginPath();ctx.arc(tx,ty,rr,0,7);ctx.fill();}}
+  }
+  if(vis&&!reduce)raf=requestAnimationFrame(frame);
+ }
+ function kick(){cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame);}
+ size();window.addEventListener('resize',function(){size();kick();});
+ if(reduce)window.addEventListener('scroll',function(){requestAnimationFrame(frame);},{passive:true});
+ new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)kick();}).observe(stage);
+ kick();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
 </script>
 </body>
 </html>
