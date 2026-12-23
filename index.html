@@ -55,8 +55,8 @@ body{margin:0;background:#f3efe7}
 <style>
 /* ===== ÓRBITA ===== */
 .orb{position:relative;background:#0b1412;color:#f3efe7;font-family:'Geist',system-ui,sans-serif}
-.orb-stage{position:relative;height:640vh}
-.orb-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.orb-stage{position:relative}
+.orb-pin{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden}
 .orb-pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .orb-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(11,20,18,.94) 0%,rgba(11,20,18,.6) 34%,rgba(11,20,18,0) 58%)}
 .orb-chapters{position:absolute;inset:0;max-width:1280px;margin:0 auto;pointer-events:none}
@@ -66,9 +66,17 @@ body{margin:0;background:#f3efe7}
 .orb-k{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;letter-spacing:.08em;color:#e9a676}
 .orb-h{margin:0;font-family:'Sora',system-ui,sans-serif;font-weight:600;font-size:clamp(36px,5vw,72px);line-height:1.04;letter-spacing:-.04em}
 .orb-p{margin:0;font-size:19px;line-height:30px;color:#bfc8c3}
-.orb-dots{position:absolute;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:8px}
-.orb-dots i{display:block;width:6px;height:6px;border-radius:50%;background:rgba(243,239,231,.25);transition:background .3s,width .3s}
-.orb-dots i.on{background:#e9a676;width:20px;border-radius:3px}
+.orb-ctrl{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;align-items:center;gap:6px;z-index:3}
+.orb-dots{display:flex;align-items:center}
+.orb-dots button{background:none;border:0;padding:0 4px;min-width:24px;min-height:44px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.orb-dots i{display:block;width:8px;height:8px;border-radius:4px;background:rgba(243,239,231,.25);transition:width .3s,background .3s;overflow:hidden;position:relative}
+.orb-dots button:hover i{background:rgba(243,239,231,.5)}
+.orb-dots .on i{width:34px;background:rgba(243,239,231,.25)}
+.orb-dots .on i::after{content:"";position:absolute;inset:0;background:#e9a676;transform-origin:left;transform:scaleX(var(--f,1))}
+.orb-dots .done i{background:rgba(233,166,118,.55)}
+.orb-b{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,239,231,.22);background:rgba(11,20,18,.5);color:#f3efe7;font-size:20px;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-family:'Geist',system-ui,sans-serif}
+.orb-b:hover{border-color:#f3efe7}
+.orb-play{font-size:12px;letter-spacing:-1px;margin-left:6px}
 .orb-after{position:relative;background:#0b1412}
 .orb-wrap{max-width:1200px;margin:0 auto;padding:40px 24px 140px;display:flex;flex-direction:column;gap:44px}
 .orb-head{display:flex;flex-direction:column;gap:16px}
@@ -84,6 +92,7 @@ body{margin:0;background:#f3efe7}
 @media (max-width:760px){
  .orb-shade{background:linear-gradient(180deg,rgba(11,20,18,0) 40%,rgba(11,20,18,.88) 64%,rgba(11,20,18,.97) 100%)}
  .orb-ch{justify-content:flex-end;padding:0 20px 92px;gap:12px}
+ .orb-ctrl{bottom:16px}
  .orb-p{font-size:16px;line-height:25px}
 }
 @media (prefers-reduced-motion:reduce){.orb-ch{transition:none;transform:none}}
@@ -419,7 +428,7 @@ document.addEventListener('visibilitychange',function(){visible=!document.hidden
 <article class="orb-ch"><span class="orb-k">05 · O EIXO</span><h2 class="orb-h">E a vida apareceu onde havia eixo.</h2><p class="orb-p">A Terra gira em torno de um eixo inclinado 23,4°. É ele que dá o dia e a noite, as estações, o ritmo do ano. Um eixo estável e uma órbita constante deram à vida tempo para acontecer. É por isso que o símbolo da Eixo é um círculo atravessado por um eixo inclinado.</p></article>
 <article class="orb-ch"><span class="orb-k">06 · VOCÊ</span><h2 class="orb-h">Com você é igual.</h2><p class="orb-p">Sem eixo, a vida de um homem vira poeira: sono que sobra, treino que começa e para, exame que ninguém olha, bronca que não vira mudança. Força de vontade é um empurrão. Não organiza nada. O que organiza é um centro e um giro.</p></article>
 </div>
-<div class="orb-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="orb-ctrl"><button class="orb-b orb-prev" type="button" aria-label="Fase anterior">‹</button><div class="orb-dots"><button type="button" aria-label="Fase 1"><i></i></button><button type="button" aria-label="Fase 2"><i></i></button><button type="button" aria-label="Fase 3"><i></i></button><button type="button" aria-label="Fase 4"><i></i></button><button type="button" aria-label="Fase 5"><i></i></button><button type="button" aria-label="Fase 6"><i></i></button></div><button class="orb-b orb-next" type="button" aria-label="Próxima fase">›</button><button class="orb-b orb-play" type="button" aria-label="Pausar">❚❚</button></div>
 </div>
 </div>
 <div class="orb-after">
@@ -2271,7 +2280,7 @@ function init(){
  var sec=document.getElementById('orbita'), cv=document.getElementById('orb-canvas');
  if(!sec||!cv){return setTimeout(init,200);}
  if(cv.__orb) return; cv.__orb=1;
- var stage=sec.querySelector('.orb-stage'), chs=sec.querySelectorAll('.orb-ch'), dots=sec.querySelectorAll('.orb-dots i');
+ var stage=sec.querySelector('.orb-stage'), chs=sec.querySelectorAll('.orb-ch'), dots=sec.querySelectorAll('.orb-dots button'), bPlay=sec.querySelector('.orb-play');
  var ctx=cv.getContext('2d'), W=0,H=0,D=1,cx=0,cy=0,R=0,S=0,mob=false, raf=0, vis=false, last=performance.now(), clock=0, P=0, Ps=0;
  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  var N=1500, RINGS=[.30,.44,.58,.74,.9], PL=RINGS.map(function(r,i){return{r:r,a:Math.random()*6.283,s:[.045,.06,.07,.055,.08][i]};});
@@ -2282,12 +2291,20 @@ function init(){
  var FA=Math.atan2(-74,34), FL=Math.sqrt(34*34+74*74)/100;
  function size(){var r=cv.getBoundingClientRect();D=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);mob=W<760;
   if(mob){cx=W/2;cy=H*.3;R=Math.min(W*.5,H*.32);S=Math.min(W*.52,H*.27);}else{cx=W*.66;cy=H*.5;R=Math.min(W*.33,H*.62);S=Math.min(H*.5,W*.3);}}
- function progress(){var r=stage.getBoundingClientRect(),vh=window.innerHeight;var p=(-r.top)/(r.height-vh);return p<0?0:p>1?1:p;}
+ var DUR=7.5, NCH=6, T=0, playing=false, started=false;
+ function progress(){return T/(DUR*NCH);}
+ function setPlay(v){playing=v;bPlay.textContent=v?'❚❚':'▶';bPlay.setAttribute('aria-label',v?'Pausar':(T>=DUR*NCH-.01?'Rever':'Continuar'));if(v)kick();}
+ function go(i){i=Math.max(0,Math.min(NCH-1,i));T=i*DUR+.01;setPlay(!reduce);kick();}
+ dots.forEach(function(b,i){b.addEventListener('click',function(){go(i);});});
+ sec.querySelector('.orb-prev').addEventListener('click',function(){go(curCh-1);});
+ sec.querySelector('.orb-next').addEventListener('click',function(){go(curCh+1);});
+ bPlay.addEventListener('click',function(){if(playing)setPlay(false);else{if(T>=DUR*NCH-.01)T=0;setPlay(true);}});
  var curCh=-1;
- function chapters(p){var n=chs.length,i=Math.min(n-1,Math.floor(p*n*0.999));if(i!==curCh){curCh=i;for(var k=0;k<n;k++){chs[k].classList.toggle('on',k===i);if(dots[k])dots[k].classList.toggle('on',k===i);}}}
+ function chapters(p){var n=chs.length,i=Math.min(n-1,Math.floor(p*n*0.9999));if(i!==curCh){curCh=i;for(var k=0;k<n;k++){chs[k].classList.toggle('on',k===i);dots[k].classList.toggle('on',k===i);dots[k].classList.toggle('done',k<i);}}var f=Math.min(1,p*n-i);dots[i].querySelector('i').style.setProperty('--f',f.toFixed(3));}
  function frame(now){
   var dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
-  P=progress(); Ps+= (P-Ps)*Math.min(1,dt*6); var p=reduce?P:Ps; chapters(P);
+  if(playing&&vis){T+=dt;if(T>=DUR*NCH){T=DUR*NCH;setPlay(false);}}
+  P=progress(); Ps+= (P-Ps)*Math.min(1,dt*(Math.abs(P-Ps)>.05?3:8)); var p=reduce?(curCh<0?P:(Math.floor(P*6*0.9999)+.95)/6):Ps; chapters(P);
   var spin=sm(p,.10,.30), flat=sm(p,.12,.33), sun=sm(p,.30,.46), clump=sm(p,.48,.64), earth=sm(p,.66,.80), fin=sm(p,.84,.94);
   ctx.setTransform(D,0,0,D,0,0);ctx.fillStyle='#0b1412';ctx.fillRect(0,0,W,H);
   var dim=1-earth*.72;
@@ -2335,9 +2352,10 @@ function init(){
   if(vis&&!reduce)raf=requestAnimationFrame(frame);
  }
  function kick(){cancelAnimationFrame(raf);last=performance.now();raf=requestAnimationFrame(frame);}
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)kick();});
  size();window.addEventListener('resize',function(){size();kick();});
- if(reduce)window.addEventListener('scroll',function(){requestAnimationFrame(frame);},{passive:true});
- new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis)kick();}).observe(stage);
+ new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis){if(!started&&!reduce){started=true;setPlay(true);}kick();}},{threshold:.45}).observe(stage);
+ if(reduce){bPlay.style.display='none';}
  kick();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
