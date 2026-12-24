@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400&family=Sora:wght@500;600&display=swap" rel="stylesheet">
 <style>
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html{scroll-behavior:smooth}
 /* SiteEixo */
 
@@ -34,7 +35,7 @@ details>summary::-webkit-details-marker{display:none}
 .pm-frame{zoom:0.92}
 @media (max-width:1240px){.pm-frame{zoom:0.75}}
 @media (max-width:1000px){.pm-frame{zoom:0.6}}
-@media (max-width:760px){.pm-frame{zoom:0.5}}
+@media (max-width:760px){.pm-frame{zoom:var(--pmz,0.28)}}
 .cmp-row{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1fr) minmax(0,1fr);gap:24px;}
 @media (max-width:760px){.cmp-row{grid-template-columns:minmax(0,1fr);gap:6px}.cmp-h{display:none !important}.cmp-l{font-weight:600}}
 @media (max-width:520px){.ph-front,.ph-live{zoom:0.8}.hero-stage-in{height:720px !important}}
@@ -90,13 +91,17 @@ body{margin:0;background:#f3efe7}
 .orb-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:28px;border-top:1px solid rgba(243,239,231,.12);font-size:18px;color:#f3efe7}
 .orb-foot a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:12px;background:#f3efe7;color:#142420;text-decoration:none;font-weight:500}
 @media (max-width:760px){
- .orb-shade{background:linear-gradient(180deg,rgba(11,20,18,0) 40%,rgba(11,20,18,.88) 64%,rgba(11,20,18,.97) 100%)}
- .orb-ch{justify-content:flex-end;padding:0 20px 92px;gap:12px}
- .orb-ctrl{bottom:16px}
+ .orb-pin{height:auto;min-height:0;display:flex;flex-direction:column}
+ .orb-pin canvas{position:relative;inset:auto;height:clamp(240px,40svh,360px);flex:0 0 auto}
+ .orb-shade{display:none}
+ .orb-chapters{position:relative;inset:auto;display:grid;margin:0}
+ .orb-ch{position:relative;inset:auto;grid-area:1/1;justify-content:flex-start;padding:8px 20px 0;gap:12px}
+ .orb-ctrl{position:relative;bottom:auto;padding:20px 0 28px}
  .orb-p{font-size:16px;line-height:25px}
 }
 @media (prefers-reduced-motion:reduce){.orb-ch{transition:none;transform:none}}
 </style>
+<script>(function(){function f(){var w=Math.min(window.innerWidth,document.documentElement.clientWidth);document.documentElement.style.setProperty('--pmz',((w-40-24)/1280).toFixed(4));}f();window.addEventListener('resize',f);})();</script>
 </head>
 <body>
 <!-- ============ INTRO · E SE VOCÊ ENTRASSE NO EIXO ============ -->
@@ -123,8 +128,11 @@ body{margin:0;background:#f3efe7}
 .ex-scroll i{display:block;width:1px;height:34px;background:linear-gradient(#a9b3ad,transparent);animation:exdrop 2.2s ease-in-out infinite}
 @keyframes exdrop{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 @media (max-width:760px){
- .ex-intro::after{background:linear-gradient(180deg,rgba(15,26,23,0) 30%,rgba(15,26,23,.85) 58%,rgba(15,26,23,.96) 100%)}
- .ex-body{align-items:flex-end;padding:0 20px 88px}
+ .ex-intro::after{display:none}
+ .ex-top{order:0}
+ .ex-intro canvas{position:relative;inset:auto;order:1;flex:0 0 auto;height:clamp(180px,30svh,280px)}
+ .ex-body{order:2;align-items:flex-start;padding:4px 20px 32px}
+ .ex-scroll{display:none}
  .ex-top{padding:16px 20px}.ex-top a.ex-mini{display:none}
  .ex-copy{gap:14px}.ex-kicker{display:none}.ex-p{font-size:16px;line-height:25px}
  .ex-ctas a{flex:1 1 auto;justify-content:center}
@@ -157,7 +165,7 @@ var NAMES=['SONO','ENERGIA','HORMONAL','CORPO','MENTE','ALIMENTAÇÃO','HÁBITOS
 var FA=Math.atan2(-74,34), FL=Math.sqrt(34*34+74*74)/100; // eixo final (ângulo, comprimento em S)
 var lines=NAMES.map(function(n,i){var r=Math.random;return{n:n,rx:r(),ry:r(),a:r()*Math.PI,l:.35+r()*.45,ph:r()*6.28,sp:.4+r()*.6,d:i*.22};});
 function size(){var r=cv.getBoundingClientRect();D=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);
- if(W<760){S=Math.min(W*.5,H*.22);cx=W/2;cy=H*.19;}else{S=Math.min(H*.6,W*.36);cx=W*.71;cy=H*.52;}}
+ if(W<760){S=Math.min(W*.6,H*.8);cx=W/2;cy=H*.52;}else{S=Math.min(H*.6,W*.36);cx=W*.71;cy=H*.52;}}
 function ease(x){x=Math.max(0,Math.min(1,x));return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;}
 function back(x){x=Math.max(0,Math.min(1,x));var c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2);}
 function mix(a,b,k){return a+(b-a)*k;}
@@ -176,7 +184,7 @@ function frame(now){
  lines.forEach(function(L,i){
   var p=reduce?1:ease((t-2.4-L.d)/(4.2-L.d*.5));
   var wob=(1-p);
-  var mob=W<760, bx=mob?mix(-1.05,1.05,L.rx):mix(-.5,1.05,L.rx), by=mob?mix(-.42,.42,L.ry):mix(-.8,.8,L.ry);
+  var mob=W<760, bx=mob?mix(-1.25,1.25,L.rx):mix(-.5,1.05,L.rx), by=mob?mix(-.32,.32,L.ry):mix(-.8,.8,L.ry);
   var ox=bx*S+Math.sin(t*L.sp+L.ph)*S*.05*wob, oy=by*S+Math.cos(t*L.sp*.8+L.ph)*S*.05*wob;
   var x=mix(cx+ox,cx,p), y=mix(cy+oy,cy,p);
   var a=mix(L.a+Math.sin(t*.5*L.sp+L.ph)*.35*wob,FA,p), len=mix(L.l,FL,p)*S;
@@ -2290,7 +2298,7 @@ function init(){
  function mix(a,b,k){return a+(b-a)*k;}
  var FA=Math.atan2(-74,34), FL=Math.sqrt(34*34+74*74)/100;
  function size(){var r=cv.getBoundingClientRect();D=Math.min(window.devicePixelRatio||1,2);W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);mob=W<760;
-  if(mob){cx=W/2;cy=H*.3;R=Math.min(W*.5,H*.32);S=Math.min(W*.52,H*.27);}else{cx=W*.66;cy=H*.5;R=Math.min(W*.33,H*.62);S=Math.min(H*.5,W*.3);}}
+  if(mob){cx=W/2;cy=H*.5;R=Math.min(W*.47,H*.72);S=Math.min(W*.5,H*.66);}else{cx=W*.66;cy=H*.5;R=Math.min(W*.33,H*.62);S=Math.min(H*.5,W*.3);}}
  var DUR=7.5, NCH=6, T=0, playing=false, started=false;
  function progress(){return T/(DUR*NCH);}
  function setPlay(v){playing=v;bPlay.textContent=v?'❚❚':'▶';bPlay.setAttribute('aria-label',v?'Pausar':(T>=DUR*NCH-.01?'Rever':'Continuar'));if(v)kick();}
