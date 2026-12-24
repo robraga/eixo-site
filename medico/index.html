@@ -30,6 +30,7 @@ body{margin:0;background:#f3efe7}
 .pm :focus-visible{outline:2px solid #b4622d;outline-offset:2px}
 
 </style>
+<script>(function(){function f(){document.documentElement.style.setProperty('--pz',Math.min(1,(document.documentElement.clientWidth-32)/1280).toFixed(4));}f();window.addEventListener('resize',f);})();</script>
 </head>
 <body>
 <div id="eixo-root"></div>
@@ -40,7 +41,7 @@ body{margin:0;background:#f3efe7}
 <span style="font-family: 'Geist Mono', ui-monospace, monospace; font-size: 13px; color: #4c5a54;">painel do médico · dados de demonstração</span>
 </div>
 <div style="max-width: 100%; overflow-x: auto; border-radius: 14px; box-shadow: 0 40px 80px -40px rgba(20,36,32,0.6);">
-<div style="width: 1280px; height: 800px;">
+<div style="width: 1280px; height: 800px; zoom: var(--pz, 1);">
 <dc-import name="PainelMedico" hint-size="1280px,800px"></dc-import>
 </div>
 </div>
